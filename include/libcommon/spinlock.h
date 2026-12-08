@@ -33,8 +33,15 @@ namespace MaxOS::common {
 	};
 
 
+    class LockGuard {
 
+        private:
+            Spinlock& m_lock;
 
+        public:
+            LockGuard(Spinlock& lock);
+            ~LockGuard();
+    };
 
 }
 

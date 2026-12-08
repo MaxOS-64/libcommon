@@ -7,7 +7,6 @@
  */
 
 #include <libcommon/spinlock.h>
-//#include <processes/scheduler.h>
 
 using namespace MaxOS;
 using namespace MaxOS::common;
@@ -56,3 +55,15 @@ void Spinlock::acquire() {
 void Spinlock::release() {
 	__atomic_clear(&m_locked, __ATOMIC_RELEASE);
 }
+
+LockGuard::LockGuard(Spinlock& lock)
+: m_lock(lock)
+{
+    m_lock.lock();
+}
+
+LockGuard::~LockGuard() {
+    m_lock.unlock();
+}
+
+
