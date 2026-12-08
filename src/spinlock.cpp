@@ -56,7 +56,7 @@ void Spinlock::release() {
 	__atomic_clear(&m_locked, __ATOMIC_RELEASE);
 }
 
-LockGuard::LockGuard(Spinlock& lock)
+LockGuard::LockGuard(Lock& lock)
 : m_lock(lock)
 {
     m_lock.lock();

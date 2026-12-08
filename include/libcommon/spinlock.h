@@ -11,11 +11,34 @@
 
 namespace MaxOS::common {
 
+    class Lock {
+
+        public:
+            virtual void lock() = 0;
+            virtual void unlock() = 0;
+            [[nodiscard]] virtual bool is_locked() const = 0;
+
+            virtual void acquire() = 0;
+            virtual void release() = 0;
+
+    };
+
+
+    class LockGuard {
+
+        private:
+            Lock& m_lock;
+
+        public:
+            LockGuard(Lock& lock);
+            ~LockGuard();
+    };
+
 	/**
 	 * @class Spinlock
 	 * @brief Enables a resource to be used by only one instance at a time through locking and unlocking
 	 */
-	class Spinlock {
+	class Spinlock : public Lock{
 
 		private:
 			bool m_locked = false;
@@ -24,24 +47,14 @@ namespace MaxOS::common {
 			Spinlock();
 			~Spinlock();
 
-			void lock();
-			void unlock();
-			[[nodiscard]] bool is_locked() const;
+			void lock() final;
+			void unlock() final;
+			[[nodiscard]] bool is_locked() const final;
 
-			void acquire();
-			void release();
+			void acquire() final;
+			void release() final;
 	};
 
-
-    class LockGuard {
-
-        private:
-            Spinlock& m_lock;
-
-        public:
-            LockGuard(Spinlock& lock);
-            ~LockGuard();
-    };
 
 }
 
