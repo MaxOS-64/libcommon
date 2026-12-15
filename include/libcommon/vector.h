@@ -90,7 +90,7 @@ namespace MaxOS::common {
 	template<class Type> Vector<Type>::Vector() {
 
 		// Allocate space for the array
-		m_elements = (Type*)(new uint8_t[m_capacity]);
+		m_elements = (Type*)(new Type[m_capacity]);
 
 	}
 
@@ -104,7 +104,7 @@ namespace MaxOS::common {
 	template<class Type> Vector<Type>::Vector(int size, Type element) {
 
 		// Allocate space for the array
-		m_elements = (Type*)(new uint8_t[size]);
+		m_elements = (Type*)(new Type[size]);
 		m_capacity = size > 0 ? size : 1;
 		m_size = 0;
 
@@ -122,6 +122,7 @@ namespace MaxOS::common {
 	template<class Type> Vector<Type>::Vector(const Vector<Type>& other)
 			: m_size(other.m_size),
 			m_capacity(other.m_capacity) {
+
 		// Copy each element into a new array
 		m_elements = new Type[m_capacity];
 		for(uint32_t i = 0; i < m_size; ++i)
@@ -191,7 +192,6 @@ namespace MaxOS::common {
 	 * @param amount The amount of elements to reserve space for
 	 */
 	template<class Type> void Vector<Type>::reserve(size_t amount) {
-
 
 		// Increase the capacity of the Vector
 		if(m_capacity < amount)
